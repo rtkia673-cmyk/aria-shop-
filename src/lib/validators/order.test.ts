@@ -20,7 +20,8 @@ describe("checkoutSchema", () => {
   });
 
   it("defaults saveAddress to false when omitted", () => {
-    const { saveAddress, ...rest } = base;
+    const { saveAddress: _saveAddress, ...rest } = base;
+    void _saveAddress;
     const parsed = checkoutSchema.parse(rest);
     expect(parsed.saveAddress).toBe(false);
   });
