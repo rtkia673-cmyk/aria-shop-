@@ -14,27 +14,42 @@ const prisma = new PrismaClient();
 // ─────────────────────────── تولید تصاویر SVG محصولات ───────────────────────────
 
 type SvgSpec = {
+  label: string;
   emoji: string;
   colors: [string, string];
 };
 
 function productSvg(label: string, spec: SvgSpec): string {
   const [c1, c2] = spec.colors;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="${label}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${c1}"/>
-      <stop offset="1" stop-color="${c2}"/>
+      <stop offset="0%" stop-color="${c1}"/>
+      <stop offset="100%" stop-color="${c2}"/>
     </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
   </defs>
   <rect width="800" height="800" rx="48" fill="url(#bg)"/>
+  <rect width="800" height="800" rx="48" fill="url(#glow)"/>
   <circle cx="130" cy="150" r="190" fill="#ffffff" opacity="0.08"/>
-  <circle cx="690" cy="650" r="230" fill="#ffffff" opacity="0.08"/>
-  <circle cx="660" cy="110" r="90" fill="#ffffff" opacity="0.12"/>
-  <circle cx="90" cy="620" r="70" fill="#ffffff" opacity="0.1"/>
-  <text x="400" y="360" font-size="190" text-anchor="middle" dominant-baseline="middle">${spec.emoji}</text>
-  <text x="400" y="545" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Vazirmatn, Tahoma, sans-serif">${label}</text>
-  <text x="400" y="615" font-size="30" text-anchor="middle" fill="#ffffff" opacity="0.75" font-family="Vazirmatn, Tahoma, sans-serif">آریا شاپ</text>
+  <circle cx="700" cy="660" r="240" fill="#ffffff" opacity="0.08"/>
+  <circle cx="660" cy="120" r="90" fill="#ffffff" opacity="0.10"/>
+  <circle cx="95" cy="640" r="70" fill="#ffffff" opacity="0.10"/>
+  <g filter="url(#shadow)">
+    <circle cx="400" cy="330" r="170" fill="#ffffff" fill-opacity="0.16"/>
+    <circle cx="400" cy="330" r="170" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+  </g>
+  <text x="400" y="350" font-size="170" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">${spec.emoji}</text>
+  <text x="400" y="575" font-size="52" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Vazirmatn, Tahoma, Arial, sans-serif">${label}</text>
+  <text x="400" y="635" font-size="28" text-anchor="middle" fill="#ffffff" opacity="0.78" font-family="Vazirmatn, Tahoma, Arial, sans-serif">آریا شاپ</text>
+  <rect x="280" y="690" width="240" height="52" rx="26" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="400" y="724" font-size="22" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="Vazirmatn, Tahoma, Arial, sans-serif">ARIA SHOP</text>
 </svg>`;
 }
 
@@ -48,24 +63,24 @@ const SLATE: [string, string] = ["#64748b", "#334155"];
 const CYAN: [string, string] = ["#06b6d4", "#0e7490"];
 
 const IMAGES: Record<string, SvgSpec> = {
-  "samsung-galaxy-s24": { emoji: "📱", colors: INDIGO },
-  "xiaomi-redmi-note-13-pro": { emoji: "📱", colors: BLUE },
-  "iphone-15-pro-max": { emoji: "📱", colors: SLATE },
-  "asus-vivobook-16": { emoji: "💻", colors: VIOLET },
-  "lenovo-ideapad-3": { emoji: "💻", colors: CYAN },
-  "sony-wh-1000xm5": { emoji: "🎧", colors: ROSE },
-  "apple-airpods-pro-2": { emoji: "🎧", colors: SLATE },
-  "jbl-charge-5": { emoji: "🔊", colors: EMERALD },
-  "apple-watch-series-9": { emoji: "⌚", colors: INDIGO },
-  "xiaomi-redmi-watch-4": { emoji: "⌚", colors: AMBER },
-  "xiaomi-powerbank-20000": { emoji: "🔋", colors: EMERALD },
-  "keychron-r87": { emoji: "⌨️", colors: SLATE },
-  "logitech-mx-master-3s": { emoji: "🖱️", colors: BLUE },
-  "xiaomi-smart-lamp-rgb": { emoji: "💡", colors: AMBER },
-  "tplink-security-camera": { emoji: "📷", colors: VIOLET },
+  "samsung-galaxy-s24": { label: "گلکسی S24", emoji: "📱", colors: ["#6366f1", "#4338ca"] },
+  "xiaomi-redmi-note-13-pro": { label: "ردمی نوت 13 پرو", emoji: "📱", colors: ["#3b82f6", "#1d4ed8"] },
+  "iphone-15-pro-max": { label: "آیفون 15 پرو مکس", emoji: "📱", colors: ["#64748b", "#334155"] },
+  "asus-vivobook-16": { label: "ایسوس VivoBook 16", emoji: "💻", colors: ["#8b5cf6", "#6d28d9"] },
+  "lenovo-ideapad-3": { label: "لنوو IdeaPad 3", emoji: "💻", colors: ["#06b6d4", "#0e7490"] },
+  "sony-wh-1000xm5": { label: "سونی WH-1000XM5", emoji: "🎧", colors: ["#f43f5e", "#be123c"] },
+  "apple-airpods-pro-2": { label: "ایرپاد پرو 2", emoji: "🎧", colors: ["#64748b", "#334155"] },
+  "jbl-charge-5": { label: "اسپیکر JBL Charge 5", emoji: "🔊", colors: ["#10b981", "#047857"] },
+  "apple-watch-series-9": { label: "اپل واچ سری 9", emoji: "⌚", colors: ["#6366f1", "#4338ca"] },
+  "xiaomi-redmi-watch-4": { label: "ردمی واچ 4", emoji: "⌚", colors: ["#f59e0b", "#b45309"] },
+  "xiaomi-powerbank-20000": { label: "پاوربانک 20000", emoji: "🔋", colors: ["#10b981", "#047857"] },
+  "keychron-r87": { label: "کیبورد Keychron R87", emoji: "⌨️", colors: ["#64748b", "#334155"] },
+  "logitech-mx-master-3s": { label: "ماوس MX Master 3S", emoji: "🖱️", colors: ["#3b82f6", "#1d4ed8"] },
+  "xiaomi-smart-lamp-rgb": { label: "لامپ هوشمند RGB", emoji: "💡", colors: ["#f59e0b", "#b45309"] },
+  "tplink-security-camera": { label: "دوربین Tapo C210", emoji: "📷", colors: ["#8b5cf6", "#6d28d9"] },
 };
 
-// ─────────────────────────── داده‌ها ───────────────────────────
+// دسته‌ها
 
 const categories = [
   { name: "موبایل و تبلت", slug: "mobile-tablet", description: "گوشی‌های موبایل، تبلت و ساعت‌های هوشمند همراه" },
@@ -276,7 +291,7 @@ async function main() {
   // ساخت تصاویر SVG محصولات
   for (const product of products) {
     const spec = IMAGES[product.slug];
-    const svg = productSvg(product.title.split("—")[0].trim(), spec);
+    const svg = productSvg(spec.label, spec);
     writeFileSync(path.join(imageDir, `${product.slug}.svg`), svg, "utf8");
   }
   console.log(`🖼️ ${products.length} تصویر SVG ساخته شد`);
